@@ -24,5 +24,15 @@ public class AnswerReaderTest {
 # Goal of the test suite
 Now we want to instantiate our set of parameters only once and reuse these objects in both test cases. The execution order of the test cases is also important. We want to start with the first question followed by the first answer. Than continue with the second and third Q&A.
 
-# Shortcomings of `Suite`
+# Shortcomings of JUnit's standard Suite
+[ExampleNormalSuite](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/ExampleNormalSuite.java) 
+```java
+@RunWith(Suite.class)
+@SuiteClasses({QuestionReaderTest.class, AnswerReaderTest.class})
+public class ExampleNormalSuite {
+}
+```
+This example demonstrates that with an "non-parameterized" `Suite` all combinations of test cases and parameters can be run as well, but  
+* the parameter objects are created in every test class and not only once
+* the execution order is "all parameters by test case", not "all test cases per parameter" as desired
 
