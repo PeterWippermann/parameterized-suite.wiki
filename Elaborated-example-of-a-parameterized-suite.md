@@ -25,17 +25,42 @@ public class AnswerReaderTest {
 Now we want to instantiate our set of parameters only once and reuse these objects in both test cases. The execution order of the test cases is also important. We want to start with the first question followed by the first answer. Than continue with the second and third Q&A.
 
 # Shortcomings of JUnit's standard Suite
-[ExampleNormalSuite](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/ExampleNormalSuite.java) 
+Take a look at [ExampleNormalSuite](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/ExampleNormalSuite.java). 
 ```java
 @RunWith(Suite.class)
 @SuiteClasses({QuestionReaderTest.class, AnswerReaderTest.class})
 public class ExampleNormalSuite {
 }
 ```
-This example demonstrates that with an "non-parameterized" `Suite` all combinations of test cases and parameters can be run as well, but  
-* the parameter objects are created in every test class and not only once
+This example demonstrates how a "non-parameterized" `Suite` runs all combinations of test cases and parameters as well, but  
+* the parameter objects are created in every test class and not only once at the suite level
 * the execution order is "all parameters by test case", not "all test cases per parameter" as desired
 
-<img src="https://raw.githubusercontent.com/wiki/PeterWippermann/parameterized-suite/img/standard_suite_exec_order.png" alt="Execution order of test classes with JUnit 4's standard Suite" width="695"/>
+<img src="https://raw.githubusercontent.com/wiki/PeterWippermann/parameterized-suite/img/standard_suite_exec_order.png" alt="Execution order of test classes with JUnit 4's standard Suite" width="400"/>
 
+The console output therefore is:
+> Question: What's the colour of grass?  
+> Question: How many continents are there on Earth?  
+> Answer: It's green!  
+> Answer: That depends. Something between four and seven!
 
+# Successful example with ParameterizedSuite
+[ExampleParameterizedSuite](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/ExampleParameterizedSuite.java) is the parameterized version of the same Suite. It defines a set of three parameters.
+
+```java
+@RunWith(ParameterizedSuite.class)
+@SuiteClasses({QuestionReaderTest.class, AnswerReaderTest.class})
+public class ExampleParameterizedSuite {
+    @Parameters(name = "Q&A: {0}")
+    public static Object[] params() {
+        return new Object[][] {{QuestionAndAnswer.THE_KING}, {QuestionAndAnswer.COLOUR_OF_GRASS}, {QuestionAndAnswer.NUMBER_OF_CONTINENTS}};
+}
+```
+<img src="https://raw.githubusercontent.com/wiki/PeterWippermann/parameterized-suite/img/parameterized_suite_exec_order.png" alt="Execution order of test classes with ParameterizedSuite" width="400"/>
+
+> Question: Who's left the building?  
+> Answer: That's Elvis, of course!  
+> Question: What's the colour of grass?  
+> Answer: It's green!  
+> Question: How many continents are there on Earth?  
+> Answer: That depends. Something between four and seven!
