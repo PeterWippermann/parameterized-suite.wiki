@@ -22,7 +22,8 @@ public class AnswerReaderTest {
 ```
 
 # Goal of the test suite
-Now we want to instantiate our set of parameters only once and reuse these objects in both test cases. The execution order of the test cases is also important. We want to start with the first question followed by the first answer. Than continue with the second and third Q&A.
+1. We want to instantiate our set of parameters only once and reuse these objects in both test cases.  
+1. The execution order of the test cases is important: We want to start with the first question followed by the first answer. Than continue with the second and third Q&A.
 
 # Shortcomings of JUnit's standard Suite
 Take a look at [ExampleNormalSuite](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/ExampleNormalSuite.java). 
