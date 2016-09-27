@@ -36,3 +36,6 @@ This example demonstrates that with an "non-parameterized" `Suite` all combinati
 * the parameter objects are created in every test class and not only once
 * the execution order is "all parameters by test case", not "all test cases per parameter" as desired
 
+<img src="https://raw.githubusercontent.com/wiki/PeterWippermann/parameterized-suite/img/standard_suite_exec_order.png" alt="Execution order of test classes with JUnit 4's standard Suite" width="695"/>
+
+
