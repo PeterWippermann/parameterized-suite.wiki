@@ -57,7 +57,7 @@ The console output therefore is:
 > Answer: That depends. Something between four and seven!
 
 # Successful example with ParameterizedSuite
-[ExampleParameterizedSuite](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/ExampleParameterizedSuite.java) is the parameterized version of the same Suite. It defines a set of three parameters.
+[ExampleParameterizedSuite](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/ExampleParameterizedSuite.java) is the parameterized version of the same test suite. It defines a set of three parameters.
 
 ```java
 @RunWith(ParameterizedSuite.class)
@@ -68,6 +68,9 @@ public class ExampleParameterizedSuite {
         return new Object[][] {{QuestionAndAnswer.THE_KING}, {QuestionAndAnswer.COLOUR_OF_GRASS}, {QuestionAndAnswer.NUMBER_OF_CONTINENTS}};
 }
 ```
+
+As you can see below, the execution order of the tests is different: The root test suite has a sub-node for every Q&A object from the parameter set (e.g. _"[Q&A: Who's left the building?]"_). For each of these Q&As the QuestionReaderTest and AnswerReaderTest are executed. Since these tests are `Parameterized` they also introduce another level in the test execution hierarchy for their parameters (_"[Question: Who's left the building?]"_ and _"[Answer for: Who's left the building?]"_; these patterns are defined in `@Parameters(name="...")`). 
+
 <img src="https://raw.githubusercontent.com/wiki/PeterWippermann/parameterized-suite/img/parameterized_suite_exec_order.png" alt="Execution order of test classes with ParameterizedSuite" width="400"/>
 
 > Question: Who's left the building?  
