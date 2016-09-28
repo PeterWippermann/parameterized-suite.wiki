@@ -76,6 +76,8 @@ Since these tests are `Parameterized` they also introduce another level in the t
 
 <img src="https://raw.githubusercontent.com/wiki/PeterWippermann/parameterized-suite/img/parameterized_suite_exec_order.png" alt="Execution order of test classes with ParameterizedSuite" width="400"/>
 
+Now in the console question and answer are put in the right order.
+
 > Question: Who's left the building?  
 > Answer: That's Elvis, of course!  
 > Question: What's the colour of grass?  
