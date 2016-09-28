@@ -69,7 +69,10 @@ public class ExampleParameterizedSuite {
 }
 ```
 
-As you can see below, the execution order of the tests is different: The root test suite has a sub-node for every Q&A object from the parameter set (e.g. _"[Q&A: Who's left the building?]"_). For each of these Q&As the QuestionReaderTest and AnswerReaderTest are executed. Since these tests are `Parameterized` they also introduce another level in the test execution hierarchy for their parameters (_"[Question: Who's left the building?]"_ and _"[Answer for: Who's left the building?]"_; these patterns are defined in `@Parameters(name="...")`). 
+As you can see below, the execution order of the tests is different:  
+The root test suite has a sub-node for every Q&A object from the parameter set (e.g. _"[Q&A: Who's left the building?]"_).  
+For each of these Q&As the QuestionReaderTest and AnswerReaderTest are executed - we call this _forking_.  
+Since these tests are `Parameterized` they also introduce another level in the test execution hierarchy for their parameters (_"[Question: Who's left the building?]"_ and _"[Answer for: Who's left the building?]"_; these patterns are defined in `@Parameters(name="...")`). But since the tests run in a _fork_, only a single parameter of the set is passed to them.
 
 <img src="https://raw.githubusercontent.com/wiki/PeterWippermann/parameterized-suite/img/parameterized_suite_exec_order.png" alt="Execution order of test classes with ParameterizedSuite" width="400"/>
 
