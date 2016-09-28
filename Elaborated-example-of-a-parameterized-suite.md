@@ -3,8 +3,19 @@ This repository also contains [a set of test cases](https://github.com/PeterWipp
 # Two test cases and Q&A objects as parameters
 The parameter that shall be shared between the tests is [QuestionAndAnswer](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/QuestionAndAnswer.java). It contains a question and the respective answer. For simplification three Q&As have been predefined as constants.
 
+```java
+public class QuestionAndAnswer {
+    public static final QuestionAndAnswer COLOUR_OF_GRASS = new QuestionAndAnswer("What's the colour of grass?", "It's green!");
+    public static final QuestionAndAnswer NUMBER_OF_CONTINENTS =
+            new QuestionAndAnswer("How many continents are there on Earth?", "That depends. Something between four and seven!");
+    public static final QuestionAndAnswer THE_KING = new QuestionAndAnswer("Who's left the building?", "That's Elvis, of course!");
+
+    private String question;
+    private String answer;
+```
+
 Now we've got two test classes. Both are `Parameterized` and expect a Q&A object:  
-1. [QuestionReaderTest](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/QuestionReaderTest.java) "reads" the question of that Q&A object by printing it to `System.out`.  
+1. [QuestionReaderTest](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/QuestionReaderTest.java) "reads" the question portion of that Q&A object by printing it to `System.out`.  
 2. [AnswerReaderTest](https://github.com/PeterWippermann/parameterized-suite/blob/master/src/test/java/com/github/peterwippermann/junit4/parameterizedsuite/AnswerReaderTest.java) prints the answer to `System.out`.
 
 Notice that these tests can also be run stand-alone, because if the `ParameterContext` is empty they produce a set of parameters by themselves containing two Q&As:
