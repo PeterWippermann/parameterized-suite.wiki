@@ -1,3 +1,3 @@
 Welcome to the parameterized-suite wiki!
 
-Please see the index on the right.
+Please see the pages index on the right.
