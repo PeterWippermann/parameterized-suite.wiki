@@ -8,7 +8,7 @@ If you parameterize also sub-level suites, you can also spawn the test execution
 
 If a sub-level `ParameterizedSuite` is executed as part of a superior `ParameterizedSuite`'s fork, this will be recognised. The sub-level suite will run in "forked mode" and not fork again.
 
-Best practices:  
+# Best practices  
 1. You should extract the generation of parameters to a single place and reuse it in all of your suites.  
 2. In your "parameter factory" method:  
   * Check, if the ParameterContext has already been populated.
